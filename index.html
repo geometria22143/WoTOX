@@ -1,0 +1,140 @@
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoTOX Professional Terminal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div id="splash-screen" class="screen flex-center">
+        <div class="splash-branding">
+            <img src="https://i.ibb.co/r2fvtdPm/Gemini-Generated-Image-qc9k6dqc9k6dqc9k.png" class="logo-main-zoom"
+                alt="WoTOX">
+        </div>
+        <div class="boot-loader-module">
+            <div class="boot-track">
+                <div id="progress-fill"></div>
+            </div>
+            <div class="boot-meta">
+                <span class="p-text">INITIALIZING: <span id="progress-text">0%</span></span>
+                <span class="sec-tag">ENCRYPTED NODE</span>
+            </div>
+        </div>
+        <footer class="splash-legal">© 2026 WoTOX GLOBAL COMMUNICATIONS</footer>
+    </div>
+
+    <div id="auth-section" class="screen flex-center hidden">
+        <div class="auth-card-master">
+            <div class="auth-logo-center">
+                <img src="https://i.ibb.co/r2fvtdPm/Gemini-Generated-Image-qc9k6dqc9k6dqc9k.png" class="brand-img">
+            </div>
+
+            <div id="terms-box" class="auth-panel">
+                <h2 class="panel-title">Security Protocols</h2>
+                <div class="legal-scroll">
+                    <p>SYSTEM ACCESS REQUIREMENTS:</p>
+                    <ul>
+                        <li>Local Data Storage Active.</li>
+                        <li>256-Bit Handshake Protocol.</li>
+                        <li>PIN Recovery via Encrypted Mail.</li>
+                        <li>Non-Disclosure of User Credentials.</li>
+                    </ul>
+                </div>
+                <div class="check-container">
+                    <input type="checkbox" id="agree-check" onchange="validateProtocol()">
+                    <label for="agree-check">I confirm security compliance</label>
+                </div>
+                <button id="btn-continue" class="btn-dimmed" disabled onclick="navToLogin()">
+                    Initialize System <i class="fa fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div id="login-box" class="auth-panel hidden">
+                <h2 class="panel-title">System Login</h2>
+                <div class="input-block">
+                    <label>AUTHORIZED EMAIL</label>
+                    <div class="input-field">
+                        <i class="fa fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="node@wotox.com">
+                    </div>
+                </div>
+                <div class="input-block">
+                    <label>ACCESS PASSWORD</label>
+                    <div class="input-field">
+                        <i class="fa fa-lock"></i>
+                        <input type="password" id="loginPass" placeholder="••••••••">
+                    </div>
+                </div>
+                <button id="login-trigger-btn" class="btn-primary-black" onclick="executeLoginFlow()">Login
+                    Identity</button>
+                <div class="panel-footer">
+                    New Identity? <span onclick="navToSignup()">Request Access</span>
+                </div>
+            </div>
+
+            <div id="signup-box" class="auth-panel hidden">
+                <h2 class="panel-title">Create Identity</h2>
+                <div class="row-split">
+                    <input type="text" id="fName" placeholder="First Name">
+                    <input type="text" id="lName" placeholder="Last Name">
+                </div>
+                <div class="input-field m-t-15">
+                    <i class="fa fa-at"></i>
+                    <input type="email" id="regEmail" placeholder="Secure Gmail">
+                </div>
+                <div class="input-field m-t-15">
+                    <i class="fa fa-shield"></i>
+                    <input type="password" id="regPass" placeholder="Master Password">
+                </div>
+                <button class="btn-primary-black m-t-20" onclick="triggerEmailVerification()">Verify Node</button>
+                <div class="panel-footer">
+                    Registered? <span onclick="navToLogin()">Login Here</span>
+                </div>
+            </div>
+
+            <div id="verify-box" class="auth-panel hidden">
+                <h2 class="panel-title">Identity Verification</h2>
+                <p class="desc-text">Enter the transmission code sent to your mail.</p>
+                <div class="otp-row">
+                    <input type="text" id="vCode" placeholder="000000" maxlength="6">
+                </div>
+                <button class="btn-primary-black" onclick="verifyHandshake()">Confirm Identity</button>
+            </div>
+
+            <div id="setup-box" class="auth-panel hidden">
+                <h2 class="panel-title">Profile Configuration</h2>
+                <div class="avatar-uploader" onclick="document.getElementById('fileInp').click()">
+                    <div id="imgPrev" class="preview-circ"><i class="fa fa-camera"></i></div>
+                </div>
+                <input type="file" id="fileInp" hidden onchange="processAvatar(event)">
+                <div class="input-field m-t-15"><input type="text" id="uName" placeholder="Handle / Username"></div>
+                <div class="input-field m-t-15"><input type="password" id="setPin" maxlength="6"
+                        placeholder="Set 6-Digit Security PIN"></div>
+                <button class="btn-primary-black m-t-20" onclick="finalizeAccount()">Finalize Node</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pin-screen" class="screen flex-center hidden">
+        <div class="auth-card-master">
+            <div class="auth-logo-center"><img
+                    src="https://i.ibb.co/r2fvtdPm/Gemini-Generated-Image-qc9k6dqc9k6dqc9k.png" class="brand-img-sm">
+            </div>
+            <h2 class="panel-title">Access Locked</h2>
+            <div class="input-field"><i class="fa fa-user-shield"></i><input type="password" id="loginPin" maxlength="6"
+                    placeholder="Security PIN"></div>
+            <button class="btn-primary-black" onclick="unlockSystem()">Unlock</button>
+            <div class="panel-footer"><span onclick="startRecovery()">Forgot PIN?</span></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
